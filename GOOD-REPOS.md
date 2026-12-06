@@ -21,6 +21,7 @@ Verdicts: **Adopted** (in use) · **Subset** (we took part of it) · **Watching*
 | [obra / superpowers (official marketplace)](https://github.com/obra/superpowers) | Methodology plugin: plans, parallel agents, review, TDD, debugging | Skipped | 15 skills, all overlap our dev / review / plan / tdd / investigate skills; pure context cost |
 | [zubair-trabzada/ai-marketing-claude](https://github.com/zubair-trabzada/ai-marketing-claude) | Marketing skill pack | Skipped | Overlaps marketingskills; no unique capability |
 | [kepano/kepano-obsidian](https://github.com/kepano/kepano-obsidian) | Obsidian setup/config | Skipped | Not Claude skills; personal note-taking |
+| [dietrichgebert/ponytail](https://github.com/dietrichgebert/ponytail) | "Lazy senior dev" mode: smallest change that solves the task, plus a `shortcut:` debt ledger | Adapted | 2 skills (`ponytail`, `ponytail-debt`) hand-copied at ebd8654 (v5.3.3); plugin hooks, statusline and cost ledger skipped |
 
 ## Plugins
 
@@ -31,6 +32,7 @@ Verdicts: **Adopted** (in use) · **Subset** (we took part of it) · **Watching*
 | higgsfield (official plugin) | Media generation (image/video/audio) MCP + skills | Adopted | |
 | shopify-ai-toolkit (official plugin) | Shopify dev surface skill | Adopted | |
 | liquid-lsp (official plugin) | Liquid language server | Adopted | |
+| [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | Auto-captures every tool call and prompt into a searchable memory with AI summaries | Skipped | Redaction off and auto-update from `main` on by default; telemetry opt-out; overlaps file-based memory |
 
 ## Tools & agents (non-skill)
 
@@ -117,3 +119,7 @@ What makes this one worth a star:
 ### Reviewed 2026-11-20
 - Evaluated [0sec-labs/foxguard](https://github.com/0sec-labs/foxguard) — fast local scanner for code flaws, secrets, dependencies and crypto risk (Rust, MIT, 200+ rules, taint tracking, 14 languages, SARIF / Semgrep-compatible JSON). Source check: the hosted GitHub App that uploads code is a separate build, off by default; the CLI's only network call is the OSV dependency lookup (package names and versions only), which `sca_offline` disables. **Adopted (optional CLI):** pinned 0.14.2 in its own venv; a trial with all network denied ran in under a second, but 3 of 3 "high" findings on a real app were false positives or informational, so triage every result.
 - Evaluated [0sec-labs/0security](https://github.com/0sec-labs/0security) — harness for persistent AI security agents ("sentinels"), Apache-2.0, ~1.5k★, `curl | bash` install, offensive-capable ("only point it at systems you own or are authorized to test"). **Skipped:** same scope reasons as PentAGI; heavy autonomous platform, not a skill, and our security skills already cover day-to-day review.
+
+### Reviewed 2026-12-06
+- Evaluated [dietrichgebert/ponytail](https://github.com/dietrichgebert/ponytail) — "lazy senior dev" plugin: a ladder of cheaper options before writing code (does it need to exist, already in the codebase, stdlib, installed dependency, one line), a `shortcut: <limit>, <when to upgrade>` comment convention, and a "never cut" list (validation at trust boundaries, data-loss handling, security, accessibility). MIT, v5.3.3. **Adapted:** only the `ponytail` and `ponytail-debt` skills, hand-copied at ebd8654 with LICENSE and a NOTICE. Skipped the plugin's SessionStart / SubagentStart / UserPromptSubmit injection hooks, the per-turn cost ledger and statusline, and the `ponytail-review` / `ponytail-audit` skills, which overlap code-review, security-audit and untangle-codebase.
+- Evaluated [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) — persistent memory plugin: hooks on every tool call and prompt, a local worker, and AI summaries stored for later search. Apache-2.0, v17.2.4. **Skipped:** captures all tool input/output with redaction off by default (`CLAUDE_MEM_REDACT_ENABLED: 'false'`), so secrets and client data would land in its store and in summary calls; auto-update pulls an unpinned manifest from GitHub `main` by default; PostHog telemetry is opt-out; per-tool-call summary calls cost plan usage; the README promotes a crypto token and the installer pushes a paid trial. The file-based memory system already covers the need.
